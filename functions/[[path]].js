@@ -3,11 +3,7 @@ export const onRequest = async (context) => {
 
   try {
     // Impor server TanStack Start (Nitro) yang menangani SSR
-    const server = await import('../server/index.mjs');
-
-    if (typeof server.fetch === 'function') {
-      return server.fetch(request);
-    }
+    const server = await import('../server/server.js');
 
     if (server.default && typeof server.default.fetch === 'function') {
       return server.default.fetch(request);
