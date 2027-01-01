@@ -1,3 +1,3 @@
-import { createRequestHandler } from '@tanstack/react-start/server';
+import serverEntry from '../dist/server/server.js';
 
-export default createRequestHandler();
+export default serverEntry.default;
