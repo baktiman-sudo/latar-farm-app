@@ -99,22 +99,43 @@ function StatCard({
   icon: Icon,
   label,
   value,
+  to,
+  params,
 }: {
   icon: typeof MapPin;
   label: string;
   value: number | string;
+  to?: string;
+  params?: Record<string, string>;
 }) {
+  const head = (
+    <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10">
+      <Icon className="size-5 text-primary" />
+    </div>
+  );
+  const body = (
+    <div className="min-w-0">
+      <p className="truncate text-xs text-muted-foreground">{label}</p>
+      <p className="text-xl font-bold tabular-nums">{value}</p>
+    </div>
+  );
+
   return (
-    <Card>
-      <CardContent className="flex items-center gap-3 p-4">
-        <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10">
-          <Icon className="size-5 text-primary" />
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-xs text-muted-foreground">{label}</p>
-          <p className="text-xl font-bold tabular-nums">{value}</p>
-        </div>
-      </CardContent>
+    <Card className={`transition-colors hover:bg-accent/50${to ? " cursor-pointer" : ""}`}>
+      {to ? (
+        <Link to={to} params={params} className="block">
+          <CardContent className="flex items-center justify-between gap-3 p-4">
+            {head}
+            {body}
+            <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+          </CardContent>
+        </Link>
+      ) : (
+        <CardContent className="flex items-center gap-3 p-4">
+          {head}
+          {body}
+        </CardContent>
+      )}
     </Card>
   );
 }
@@ -251,10 +272,30 @@ function DashboardPage() {
           2. STATS GRID - DI BAWAH
           ===================================================== */}
       <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard icon={MapPin} label="Total Blok" value={blockList.length} />
-        <StatCard icon={Grid2x2} label="Unit Budidaya" value={totalUnits} />
-        <StatCard icon={TreePine} label="Pohon Individu" value={totalIndividual} />
-        <StatCard icon={Sprout} label="Total Populasi" value={totalPopulation} />
+        <StatCard
+          icon={MapPin}
+          label="Total Blok"
+          value={blockList.length}
+          to="/kebun/blok"
+        />
+        <StatCard
+          icon={Grid2x2}
+          label="Unit Budidaya"
+          value={totalUnits}
+          to="/kebun/tanaman"
+        />
+        <StatCard
+          icon={TreePine}
+          label="Pohon Individu"
+          value={totalIndividual}
+          to="/kebun/tanaman"
+        />
+        <StatCard
+          icon={Sprout}
+          label="Total Populasi"
+          value={totalPopulation}
+          to="/kesehatan"
+        />
       </section>
 
       {/* =====================================================
@@ -301,49 +342,67 @@ function DashboardPage() {
             )}
 
             {individualCrops.length > 0 && (
-              <div>
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Tanaman Tahunan
-                </h3>
-                <div className="space-y-2">
-                  {individualCrops.map((s) => (
-                    <div
-                      key={`tree-${s.name}`}
-                      className="flex items-center gap-3 rounded-xl border border-border bg-card/50 px-3 py-2.5"
-                    >
-                      <TreePine className="size-5 shrink-0 text-primary" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold">{s.name}</p>
-                        <p className="text-xs text-muted-foreground">{s.count} pohon</p>
+              <Link
+                to="/kebun/tanaman"
+                search={{ type: "individual" }}
+                className="block"
+              >
+                <div className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-accent/40 cursor-pointer">
+                  <div className="mb-2 flex items-center justify-between">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Tanaman Tahunan
+                    </h3>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                  </div>
+                  <div className="space-y-2">
+                    {individualCrops.map((s) => (
+                      <div
+                        key={`tree-${s.name}`}
+                        className="flex items-center gap-3 rounded-lg border border-border/50 bg-card/50 px-3 py-2.5"
+                      >
+                        <TreePine className="size-5 shrink-0 text-primary" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold">{s.name}</p>
+                          <p className="text-xs text-muted-foreground">{s.count} pohon</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Link>
             )}
 
             {plotCrops.length > 0 && (
-              <div>
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Tanaman Sela
-                </h3>
-                <div className="space-y-2">
-                  {plotCrops.map((s) => (
-                    <div
-                      key={`plot-${s.name}`}
-                      className="flex items-center gap-3 rounded-xl border border-border bg-card/50 px-3 py-2.5"
-                    >
-                      <Sprout className="size-5 shrink-0 text-primary" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold">{s.name}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {s.population} tanaman · {s.plots} petak
-                        </p>
+              <Link
+                to="/kebun/tanaman"
+                search={{ type: "crop_plot" }}
+                className="block"
+              >
+                <div className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 hover:bg-accent/40 cursor-pointer">
+                  <div className="mb-2 flex items-center justify-between">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Tanaman Sela
+                    </h3>
+                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                  </div>
+                  <div className="space-y-2">
+                    {plotCrops.map((s) => (
+                      <div
+                        key={`plot-${s.name}`}
+                        className="flex items-center gap-3 rounded-lg border border-border/50 bg-card/50 px-3 py-2.5"
+                      >
+                        <Sprout className="size-5 shrink-0 text-primary" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold">{s.name}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {s.population} tanaman · {s.plots} petak
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </Link>
             )}
           </CardContent>
         </Card>
