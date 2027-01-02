@@ -1,9 +1,6 @@
 name = "latar-farm-app"
-compatibility_date = "2027-01-01"
-pages_build_output_dir = ".output/public"
+compatibility_date = "2027-01-02"
+pages_build_output_dir = "dist"
 
 [observability]
 enabled = true
-
-[functions]
-compatibility_flags = ["nodejs_compat"]
