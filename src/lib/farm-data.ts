@@ -22,6 +22,7 @@ export type CultivationUnitRow = {
   } | null;
 
   plant_species: {
+    id: string;
     name: string;
     code: string;
   } | null;
@@ -123,7 +124,7 @@ export const unitsQuery = queryOptions({
           description,
           notes,
           block:blocks(code,name),
-          plant_species(name,code),
+          plant_species(id,name,code),
           plant_varieties(name),
           plants(
             plant_code,

@@ -34,6 +34,7 @@ import { Route as AuthenticatedKebunFarmBaruRouteImport } from './routes/_authen
 import { Route as AuthenticatedKebunTanamanIndexRouteImport } from './routes/_authenticated/kebun.tanaman.index'
 import { Route as AuthenticatedKebunTanamanUnitIdRouteImport } from './routes/_authenticated/kebun.tanaman.$unitId'
 import { Route as AuthenticatedKebunTanamanBaruRouteImport } from './routes/_authenticated/kebun.tanaman.baru'
+import { Route as AuthenticatedKebunTanamanSpeciesSpeciesIdRouteImport } from './routes/_authenticated/kebun.tanaman.species.$speciesId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -174,6 +175,12 @@ const AuthenticatedKebunTanamanBaruRoute =
     path: '/baru',
     getParentRoute: () => AuthenticatedKebunTanamanRoute,
   } as any)
+const AuthenticatedKebunTanamanSpeciesSpeciesIdRoute =
+  AuthenticatedKebunTanamanSpeciesSpeciesIdRouteImport.update({
+    id: '/species/$speciesId',
+    path: '/species/$speciesId',
+    getParentRoute: () => AuthenticatedKebunTanamanRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/kebun/blok/': typeof AuthenticatedKebunBlokIndexRoute
   '/kebun/farm/': typeof AuthenticatedKebunFarmIndexRoute
   '/kebun/tanaman/': typeof AuthenticatedKebunTanamanIndexRoute
+  '/kebun/tanaman/species/$speciesId': typeof AuthenticatedKebunTanamanSpeciesSpeciesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -225,6 +233,7 @@ export interface FileRoutesByTo {
   '/kebun/blok': typeof AuthenticatedKebunBlokIndexRoute
   '/kebun/farm': typeof AuthenticatedKebunFarmIndexRoute
   '/kebun/tanaman': typeof AuthenticatedKebunTanamanIndexRoute
+  '/kebun/tanaman/species/$speciesId': typeof AuthenticatedKebunTanamanSpeciesSpeciesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -253,6 +262,7 @@ export interface FileRoutesById {
   '/_authenticated/kebun/blok/': typeof AuthenticatedKebunBlokIndexRoute
   '/_authenticated/kebun/farm/': typeof AuthenticatedKebunFarmIndexRoute
   '/_authenticated/kebun/tanaman/': typeof AuthenticatedKebunTanamanIndexRoute
+  '/_authenticated/kebun/tanaman/species/$speciesId': typeof AuthenticatedKebunTanamanSpeciesSpeciesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/kebun/blok/'
     | '/kebun/farm/'
     | '/kebun/tanaman/'
+    | '/kebun/tanaman/species/$speciesId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/kebun/blok'
     | '/kebun/farm'
     | '/kebun/tanaman'
+    | '/kebun/tanaman/species/$speciesId'
   id:
     | '__root__'
     | '/'
@@ -333,6 +345,7 @@ export interface FileRouteTypes {
     | '/_authenticated/kebun/blok/'
     | '/_authenticated/kebun/farm/'
     | '/_authenticated/kebun/tanaman/'
+    | '/_authenticated/kebun/tanaman/species/$speciesId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -518,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKebunTanamanBaruRouteImport
       parentRoute: typeof AuthenticatedKebunTanamanRoute
     }
+    '/_authenticated/kebun/tanaman/species/$speciesId': {
+      id: '/_authenticated/kebun/tanaman/species/$speciesId'
+      path: '/species/$speciesId'
+      fullPath: '/kebun/tanaman/species/$speciesId'
+      preLoaderRoute: typeof AuthenticatedKebunTanamanSpeciesSpeciesIdRouteImport
+      parentRoute: typeof AuthenticatedKebunTanamanRoute
+    }
   }
 }
 
@@ -580,6 +600,7 @@ interface AuthenticatedKebunTanamanRouteChildren {
   AuthenticatedKebunTanamanUnitIdRoute: typeof AuthenticatedKebunTanamanUnitIdRoute
   AuthenticatedKebunTanamanBaruRoute: typeof AuthenticatedKebunTanamanBaruRoute
   AuthenticatedKebunTanamanIndexRoute: typeof AuthenticatedKebunTanamanIndexRoute
+  AuthenticatedKebunTanamanSpeciesSpeciesIdRoute: typeof AuthenticatedKebunTanamanSpeciesSpeciesIdRoute
 }
 
 const AuthenticatedKebunTanamanRouteChildren: AuthenticatedKebunTanamanRouteChildren =
@@ -587,6 +608,8 @@ const AuthenticatedKebunTanamanRouteChildren: AuthenticatedKebunTanamanRouteChil
     AuthenticatedKebunTanamanUnitIdRoute: AuthenticatedKebunTanamanUnitIdRoute,
     AuthenticatedKebunTanamanBaruRoute: AuthenticatedKebunTanamanBaruRoute,
     AuthenticatedKebunTanamanIndexRoute: AuthenticatedKebunTanamanIndexRoute,
+    AuthenticatedKebunTanamanSpeciesSpeciesIdRoute:
+      AuthenticatedKebunTanamanSpeciesSpeciesIdRoute,
   }
 
 const AuthenticatedKebunTanamanRouteWithChildren =
